@@ -52,13 +52,13 @@ let mockStorage: Storage;
 
 beforeEach(() => {
   mockStorage = makeMockStorage();
-  // @ts-expect-error — stubbing globalThis.localStorage in test environment
-  globalThis.localStorage = mockStorage;
+  // Stub globalThis.localStorage in test environment.
+  (globalThis as unknown as { localStorage: Storage }).localStorage =
+    mockStorage;
 });
 
 afterEach(() => {
-  // @ts-expect-error — restore
-  delete globalThis.localStorage;
+  delete (globalThis as unknown as { localStorage?: Storage }).localStorage;
 });
 
 // ---------------------------------------------------------------------------

@@ -1,32 +1,15 @@
-import {
-  jobs,
-  skills,
-  certifications,
-  education,
-  profile,
-} from "@/lib/cv-data";
+import { profile } from "@/lib/cv-data";
+import { items } from "@/lib/tui/nav";
+import type { State } from "@/lib/tui/mode";
 
-type NavItem = {
-  id: string;
-  label: string;
-  count?: number;
+type SidebarProps = {
+  state: State;
 };
 
-const navItems: NavItem[] = [
-  { id: "whoami", label: "whoami" },
-  { id: "about", label: "about" },
-  { id: "experience", label: "experience", count: jobs.length },
-  { id: "skills", label: "skills", count: skills.length },
-  { id: "certifications", label: "certifications", count: certifications.length },
-  { id: "education", label: "education", count: education.length },
-  { id: "contact", label: "contact" },
-  { id: "social", label: "social" },
-  { id: "cv", label: "cv" },
-];
+export function Sidebar({ state }: SidebarProps) {
+  const cursor = state.sidebar.cursor;
+  const focused = state.focus === "sidebar";
 
-const CURSOR_ID = "whoami";
-
-export function Sidebar() {
   return (
     <aside
       className="border-r border-grid overflow-y-auto flex flex-col"
@@ -39,14 +22,18 @@ export function Sidebar() {
 
       {/* Nav list */}
       <ul className="list-none flex-1 px-0 py-1">
-        {navItems.map((item) => {
-          const isCursor = item.id === CURSOR_ID;
+        {items.map((item, i) => {
+          const isCursor = i === cursor;
+          // Only glow when the sidebar pane has focus.
+          const cursorClass = isCursor
+            ? focused
+              ? "text-prompt crt-glow-soft"
+              : "text-prompt/70"
+            : "text-fg/80";
           return (
             <li
               key={item.id}
-              className={`flex items-center gap-1 px-2 py-0.5 text-sm font-mono select-none ${
-                isCursor ? "text-prompt crt-glow-soft" : "text-fg/80"
-              }`}
+              className={`flex items-center gap-1 px-2 py-0.5 text-sm font-mono select-none ${cursorClass}`}
             >
               <span className="w-[1.2ch] text-prompt flex-shrink-0">
                 {isCursor ? "▶" : " "}

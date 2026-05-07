@@ -1,18 +1,54 @@
-export function StatusLine() {
+import type { Mode, State } from "@/lib/tui/mode";
+
+type StatusLineProps = {
+  state: State;
+};
+
+const MODE_LABEL: Record<Mode, string> = {
+  NORMAL: "[NORMAL]",
+  COMMAND: "[CMD]",
+  SEARCH: "[SEARCH]",
+  HELP: "[HELP]",
+};
+
+const MODE_ANNOUNCEMENT: Record<Mode, string> = {
+  NORMAL: "normal mode",
+  COMMAND: "command mode",
+  SEARCH: "search mode",
+  HELP: "help mode",
+};
+
+function pathFromStack(stack: string[]): string {
+  return stack.length === 0 ? "/" : "/" + stack.join("/");
+}
+
+export function StatusLine({ state }: StatusLineProps) {
+  const flashColor =
+    state.flash?.kind === "warn" ? "text-warn" : "text-accent-2";
+
   return (
     <footer
       className="border-t border-grid px-3 py-1 font-mono text-xs flex items-center gap-2"
       style={{ gridRow: "2", gridColumn: "1 / -1" }}
     >
-      <span className="text-prompt">[NORMAL]</span>
+      <span className="text-prompt">{MODE_LABEL[state.mode]}</span>
       <span className="text-muted">·</span>
-      <span className="text-muted">/</span>
+      <span className="text-muted">{pathFromStack(state.navStack)}</span>
       <span className="text-muted">·</span>
-      <span className="text-muted">j k h l : / ?</span>
+
+      {state.flash ? (
+        <span className={flashColor}>{state.flash.text}</span>
+      ) : (
+        <span className="text-muted">j k h l : / ?</span>
+      )}
+
       <span className="text-muted">·</span>
-      <span className="text-accent-2">default</span>
-      <span className="text-muted">·</span>
-      <span className="text-muted">12:34</span>
+      <span className="text-accent-2">{state.theme}</span>
+
+      {/* Hidden polite live region announces mode changes. */}
+      <span aria-live="polite" className="sr-only">
+        {MODE_ANNOUNCEMENT[state.mode]}
+      </span>
     </footer>
   );
 }
