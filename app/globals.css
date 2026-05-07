@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0d1117;
+  --color-bg-elev: #0a0e14;
+  --color-fg: #d1d5db;
+  --color-prompt: #34d399;
+  --color-prompt-dim: #10b981;
+  --color-accent: #f472b6;
+  --color-accent-2: #22d3ee;
+  --color-warn: #fbbf24;
+  --color-danger: #f87171;
+  --color-muted: #6b7280;
+  --color-grid: #1f2937;
+  --font-mono:
+    "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-feature-settings:
+    "ss01" on,
+    "cv11" on;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 60%, transparent);
+  color: #0d1117;
+}
+
+/* ===========================================
+   CRT EFFECTS (inspired by axjns.dev)
+   =========================================== */
+
+.crt-scanlines::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18) 0 1px,
+    transparent 1px 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+.crt-vignette::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+.crt-glow {
+  text-shadow:
+    0 0 1px currentColor,
+    0 0 6px color-mix(in oklab, currentColor 22%, transparent),
+    0 0 14px color-mix(in oklab, currentColor 8%, transparent);
+}
+
+.crt-glow-soft {
+  text-shadow:
+    0 0 1px currentColor,
+    0 0 4px color-mix(in oklab, currentColor 12%, transparent);
+}
+
+.crt-curve {
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.45),
+    0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+.crt-flicker {
+  animation: crt-flicker 6s steps(40, end) infinite;
+}
+
+.crt-turn-on {
+  animation: crt-turn-on 0.9s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+  transform-origin: center;
+}
+
+@keyframes crt-flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: 0.92; }
+  98% { opacity: 0.88; }
+  99% { opacity: 0.96; }
+}
+
+@keyframes crt-turn-on {
+  0% {
+    filter: brightness(8) blur(2px);
+    transform: scaleY(0.005) scaleX(0.5);
+    opacity: 0.4;
+  }
+  18% {
+    filter: brightness(4);
+    transform: scaleY(0.01) scaleX(1);
+    opacity: 0.9;
+  }
+  36% {
+    filter: brightness(2);
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    filter: brightness(1);
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1em;
+  margin-left: 1px;
+  background: var(--color-prompt);
+  vertical-align: -2px;
+  animation: blink 1.05s steps(1, end) infinite;
+  box-shadow: 0 0 8px color-mix(in oklab, var(--color-prompt) 70%, transparent);
+}
+
+/* Soft top sweep that runs once on load */
+.crt-sweep {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 50vh;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.05),
+    transparent 70%
+  );
+  animation: crt-sweep 1.6s ease-out forwards;
+  z-index: 98;
+}
+
+@keyframes crt-sweep {
+  0% { transform: translateY(-50vh); opacity: 1; }
+  100% { transform: translateY(120vh); opacity: 0; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--color-prompt) 25%, transparent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--color-prompt) 45%, transparent);
+}
+
+/* Disable CRT effects */
+.no-crt .crt-scanlines::after,
+.no-crt .crt-vignette::before { display: none; }
+.no-crt .crt-glow,
+.no-crt .crt-glow-soft { text-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-turn-on, .crt-sweep, .crt-flicker { animation: none; }
+  .cursor-blink { animation: none; }
+}
+
+/* ASCII art keeps exact spacing */
+.ascii {
+  white-space: pre;
+  line-height: 1.05;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+}
