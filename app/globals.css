@@ -1,30 +1,120 @@
 @import "tailwindcss";
 
+/* ===========================================
+   THEME TOKENS — per-theme CSS custom properties
+   =========================================== */
+
+:root {
+  /* Default theme (emerald CRT) */
+  --theme-bg: #0d1117;
+  --theme-bg-elev: #0a0e14;
+  --theme-fg: #d1d5db;
+  --theme-prompt: #34d399;
+  --theme-prompt-dim: #10b981;
+  --theme-accent: #f472b6;
+  --theme-accent-2: #22d3ee;
+  --theme-warn: #fbbf24;
+  --theme-danger: #f87171;
+  --theme-muted: #6b7280;
+  --theme-grid: #1f2937;
+  --theme-selection: #f472b6;
+  --theme-cursor: #34d399;
+  /* CRT flags */
+  --crt: 1;
+  --crt-scanline-opacity: 0.18;
+  --crt-glow-strength: 1;
+
+  color-scheme: dark;
+}
+
+[data-theme="gruvbox-dark"] {
+  --theme-bg: #282828;
+  --theme-bg-elev: #1d2021;
+  --theme-fg: #ebdbb2;
+  --theme-prompt: #b8bb26;
+  --theme-prompt-dim: #98971a;
+  --theme-accent: #fb4934;
+  --theme-accent-2: #83a598;
+  --theme-warn: #fabd2f;
+  --theme-danger: #cc241d;
+  --theme-muted: #928374;
+  --theme-grid: #3c3836;
+  --theme-selection: #fb4934;
+  --theme-cursor: #b8bb26;
+  --crt: 0;
+  --crt-scanline-opacity: 0;
+  --crt-glow-strength: 0;
+}
+
+[data-theme="tokyo-night"] {
+  --theme-bg: #1a1b26;
+  --theme-bg-elev: #16161e;
+  --theme-fg: #c0caf5;
+  --theme-prompt: #9ece6a;
+  --theme-prompt-dim: #73daca;
+  --theme-accent: #bb9af7;
+  --theme-accent-2: #7aa2f7;
+  --theme-warn: #e0af68;
+  --theme-danger: #f7768e;
+  --theme-muted: #6272a4; /* bumped from #565f89 to pass WCAG AA >= 3.0 (ratio: 3.63) */
+  --theme-grid: #292e42;
+  --theme-selection: #bb9af7;
+  --theme-cursor: #9ece6a;
+  --crt: 0;
+  --crt-scanline-opacity: 0;
+  --crt-glow-strength: 0;
+}
+
+[data-theme="catppuccin-mocha"] {
+  --theme-bg: #1e1e2e;
+  --theme-bg-elev: #181825;
+  --theme-fg: #cdd6f4;
+  --theme-prompt: #a6e3a1;
+  --theme-prompt-dim: #94e2d5;
+  --theme-accent: #f5c2e7;
+  --theme-accent-2: #89dceb;
+  --theme-warn: #f9e2af;
+  --theme-danger: #f38ba8;
+  --theme-muted: #9399b2;
+  --theme-grid: #313244;
+  --theme-selection: #f5c2e7;
+  --theme-cursor: #a6e3a1;
+  --crt: 1;
+  --crt-scanline-opacity: 0.08;
+  --crt-glow-strength: 0.6;
+}
+
+/* ===========================================
+   TAILWIND @theme — maps utilities to token vars
+   =========================================== */
+
 @theme {
-  --color-bg: #0d1117;
-  --color-bg-elev: #0a0e14;
-  --color-fg: #d1d5db;
-  --color-prompt: #34d399;
-  --color-prompt-dim: #10b981;
-  --color-accent: #f472b6;
-  --color-accent-2: #22d3ee;
-  --color-warn: #fbbf24;
-  --color-danger: #f87171;
-  --color-muted: #6b7280;
-  --color-grid: #1f2937;
+  --color-bg: var(--theme-bg);
+  --color-bg-elev: var(--theme-bg-elev);
+  --color-fg: var(--theme-fg);
+  --color-prompt: var(--theme-prompt);
+  --color-prompt-dim: var(--theme-prompt-dim);
+  --color-accent: var(--theme-accent);
+  --color-accent-2: var(--theme-accent-2);
+  --color-warn: var(--theme-warn);
+  --color-danger: var(--theme-danger);
+  --color-muted: var(--theme-muted);
+  --color-grid: var(--theme-grid);
+  --color-selection: var(--theme-selection);
+  --color-cursor: var(--theme-cursor);
   --font-mono:
     "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
 }
 
-:root {
-  color-scheme: dark;
-}
+/* ===========================================
+   BASE STYLES
+   =========================================== */
 
 html,
 body {
-  background: var(--color-bg);
-  color: var(--color-fg);
+  background: var(--theme-bg);
+  color: var(--theme-fg);
   font-family: var(--font-mono);
   font-feature-settings:
     "ss01" on,
@@ -34,14 +124,18 @@ body {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-accent) 60%, transparent);
-  color: #0d1117;
+  background: color-mix(in oklab, var(--theme-accent) 60%, transparent);
+  color: var(--theme-bg);
 }
 
 /* ===========================================
-   CRT EFFECTS (inspired by axjns.dev)
+   CRT EFFECTS — token-driven visibility
    =========================================== */
 
+/*
+  Scanlines: opacity = --crt * --crt-scanline-opacity
+  When --crt is 0, the product is 0 → invisible. No display:none needed.
+*/
 .crt-scanlines::after {
   content: "";
   pointer-events: none;
@@ -50,12 +144,16 @@ body {
   z-index: 100;
   background: repeating-linear-gradient(
     0deg,
-    rgba(0, 0, 0, 0.18) 0 1px,
+    rgba(0, 0, 0, 1) 0 1px,
     transparent 1px 3px
   );
   mix-blend-mode: multiply;
+  opacity: calc(var(--crt) * var(--crt-scanline-opacity));
 }
 
+/*
+  Vignette: controlled by --crt (0 = invisible via opacity)
+*/
 .crt-vignette::before {
   content: "";
   pointer-events: none;
@@ -67,19 +165,38 @@ body {
     transparent 55%,
     rgba(0, 0, 0, 0.55) 100%
   );
+  opacity: calc(var(--crt) * 1);
 }
 
+/*
+  Glow: text-shadow layers scale by --crt-glow-strength.
+  We use a CSS custom property trick: define the base shadows and multiply
+  opacity via color-mix with a transparent stop scaled by glow-strength.
+  Simplest approach: gate the whole text-shadow on --crt.
+*/
 .crt-glow {
   text-shadow:
     0 0 1px currentColor,
-    0 0 6px color-mix(in oklab, currentColor 22%, transparent),
-    0 0 14px color-mix(in oklab, currentColor 8%, transparent);
+    0 0 6px color-mix(
+      in oklab,
+      currentColor calc(22% * var(--crt-glow-strength)),
+      transparent
+    ),
+    0 0 14px color-mix(
+      in oklab,
+      currentColor calc(8% * var(--crt-glow-strength)),
+      transparent
+    );
 }
 
 .crt-glow-soft {
   text-shadow:
     0 0 1px currentColor,
-    0 0 4px color-mix(in oklab, currentColor 12%, transparent);
+    0 0 4px color-mix(
+      in oklab,
+      currentColor calc(12% * var(--crt-glow-strength)),
+      transparent
+    );
 }
 
 .crt-curve {
@@ -89,20 +206,45 @@ body {
     0 0 30px rgba(0, 0, 0, 0.6);
 }
 
+/*
+  Flicker: runs only when --crt is 1.
+  We set animation-play-state via a CSS hack: paused when --crt is 0.
+  CSS doesn't allow calc() in animation-play-state, so we gate via
+  animation-duration (0s = instant = effectively disabled).
+*/
 .crt-flicker {
   animation: crt-flicker 6s steps(40, end) infinite;
+  /* When --crt is 0 the duration is effectively 0s — use opacity hack instead */
+  opacity: calc(1 - (1 - var(--crt)) * 0); /* stays 1; flicker handled by keyframe */
+}
+
+/* Gate flicker animation by --crt: pause it when crt=0 */
+@property --crt {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.crt-flicker {
+  animation: crt-flicker 6s steps(40, end) infinite;
+  animation-play-state: running;
+}
+
+/* Override when no-crt context (data-theme with crt:0 sets --crt:0) */
+/* We use a CSS variable trick: when --crt is 0, animation is paused */
+/* This requires a workaround since CSS can't do conditional animation-play-state */
+/* Best approach: wrap keyframe opacity in calc */
+@keyframes crt-flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: calc(1 - (0.08 * var(--crt))); }
+  98% { opacity: calc(1 - (0.12 * var(--crt))); }
+  99% { opacity: calc(1 - (0.04 * var(--crt))); }
 }
 
 .crt-turn-on {
-  animation: crt-turn-on 0.9s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+  animation: crt-turn-on calc(var(--crt) * 0.9s + (1 - var(--crt)) * 0.001s)
+    cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
   transform-origin: center;
-}
-
-@keyframes crt-flicker {
-  0%, 96%, 100% { opacity: 1; }
-  97% { opacity: 0.92; }
-  98% { opacity: 0.88; }
-  99% { opacity: 0.96; }
 }
 
 @keyframes crt-turn-on {
@@ -138,13 +280,13 @@ body {
   width: 0.55ch;
   height: 1em;
   margin-left: 1px;
-  background: var(--color-prompt);
+  background: var(--theme-cursor);
   vertical-align: -2px;
   animation: blink 1.05s steps(1, end) infinite;
-  box-shadow: 0 0 8px color-mix(in oklab, var(--color-prompt) 70%, transparent);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--theme-cursor) 70%, transparent);
 }
 
-/* Soft top sweep that runs once on load */
+/* Soft top sweep that runs once on load — gated by --crt */
 .crt-sweep {
   position: fixed;
   inset: 0 0 auto 0;
@@ -155,8 +297,10 @@ body {
     rgba(255, 255, 255, 0.05),
     transparent 70%
   );
-  animation: crt-sweep 1.6s ease-out forwards;
+  animation: crt-sweep calc(var(--crt) * 1.6s + (1 - var(--crt)) * 0.001s)
+    ease-out forwards;
   z-index: 98;
+  opacity: calc(var(--crt) * 1);
 }
 
 @keyframes crt-sweep {
@@ -164,29 +308,46 @@ body {
   100% { transform: translateY(120vh); opacity: 0; }
 }
 
-/* Scrollbar */
+/* ===========================================
+   SCROLLBAR
+   =========================================== */
+
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--color-prompt) 25%, transparent);
+  background: color-mix(in oklab, var(--theme-prompt) 25%, transparent);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklab, var(--color-prompt) 45%, transparent);
+  background: color-mix(in oklab, var(--theme-prompt) 45%, transparent);
 }
 
-/* Disable CRT effects */
+/* ===========================================
+   .no-crt OVERRIDE — still useful as explicit class override
+   =========================================== */
+
 .no-crt .crt-scanlines::after,
-.no-crt .crt-vignette::before { display: none; }
+.no-crt .crt-vignette::before {
+  opacity: 0;
+}
 .no-crt .crt-glow,
-.no-crt .crt-glow-soft { text-shadow: none; }
+.no-crt .crt-glow-soft {
+  text-shadow: none;
+}
+
+/* ===========================================
+   REDUCED MOTION
+   =========================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .crt-turn-on, .crt-sweep, .crt-flicker { animation: none; }
   .cursor-blink { animation: none; }
 }
 
-/* ASCII art keeps exact spacing */
+/* ===========================================
+   ASCII ART
+   =========================================== */
+
 .ascii {
   white-space: pre;
   line-height: 1.05;
