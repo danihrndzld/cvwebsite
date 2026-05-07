@@ -4,7 +4,7 @@ import {
   isThemeId,
   type ThemeId,
 } from "./themes";
-import { items as navItems } from "./nav";
+import { items as navItems, findItemIndex } from "./nav";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -55,6 +55,7 @@ export type Action =
   | { type: "EXEC" }
   | { type: "DRILL_IN"; id: string }
   | { type: "DRILL_OUT" }
+  | { type: "OPEN_SECTION"; id: string }
   | { type: "SET_THEME"; id: ThemeId }
   | { type: "FLASH"; kind: "warn" | "info"; text: string; now: number }
   | { type: "TICK_FLASH_EXPIRE"; now: number }
@@ -190,6 +191,22 @@ export function modeReducer(state: State, action: Action): State {
     case "DRILL_OUT": {
       if (state.navStack.length === 0) return state;
       return { ...state, navStack: state.navStack.slice(0, -1) };
+    }
+
+    case "OPEN_SECTION": {
+      const idx = findItemIndex(action.id);
+      if (idx === -1) return state;
+      const navStackUnchanged =
+        state.navStack.length === 1 && state.navStack[0] === action.id;
+      const cursorUnchanged = state.sidebar.cursor === idx;
+      const focusUnchanged = state.focus === "content";
+      if (navStackUnchanged && cursorUnchanged && focusUnchanged) return state;
+      return {
+        ...state,
+        navStack: [action.id],
+        focus: "content",
+        sidebar: { ...state.sidebar, cursor: idx },
+      };
     }
 
     case "SET_THEME": {

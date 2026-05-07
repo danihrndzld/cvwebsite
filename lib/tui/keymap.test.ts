@@ -99,9 +99,25 @@ describe("resolve — NORMAL mode entry", () => {
 // ---------------------------------------------------------------------------
 
 describe("resolve — NORMAL drill", () => {
-  it("'Enter' is a no-op for now (returns [])", () => {
-    const actions = resolve(s(), makeKey("Enter"), 0);
+  it("'Enter' with focus===sidebar opens the section under the cursor", () => {
+    // cursor 0 = whoami (first nav item)
+    const actions = resolve(s({ focus: "sidebar" }), makeKey("Enter"), 0);
+    expect(actions).toEqual([{ type: "OPEN_SECTION", id: "whoami" }]);
+  });
+
+  it("'Enter' with focus===content is a no-op (returns [])", () => {
+    const actions = resolve(s({ focus: "content" }), makeKey("Enter"), 0);
     expect(actions).toEqual([]);
+  });
+
+  it("'Enter' with focus===sidebar and cursor===2 opens experience", () => {
+    // cursor 2 = experience (third nav item)
+    const actions = resolve(
+      s({ focus: "sidebar", sidebar: { expanded: new Set(), cursor: 2 } }),
+      makeKey("Enter"),
+      0,
+    );
+    expect(actions).toEqual([{ type: "OPEN_SECTION", id: "experience" }]);
   });
 
   it("'Escape' dispatches DRILL_OUT", () => {

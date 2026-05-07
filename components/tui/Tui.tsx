@@ -81,8 +81,8 @@ export function Tui() {
   return (
     <div className="crt-turn-on crt-flicker crt-scanlines crt-vignette">
       <Frame>
-        <Sidebar state={state} />
-        <ContentPane />
+        <Sidebar state={state} dispatch={dispatch} />
+        <ContentPane state={state} />
         <StatusLine state={state} />
       </Frame>
     </div>

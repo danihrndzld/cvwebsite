@@ -150,6 +150,43 @@ describe("modeReducer — DRILL_IN / DRILL_OUT", () => {
 });
 
 // ---------------------------------------------------------------------------
+// OPEN_SECTION
+// ---------------------------------------------------------------------------
+
+describe("modeReducer — OPEN_SECTION", () => {
+  it("sets navStack=[id], focus=content, cursor to that item's index", () => {
+    const s0 = baseState({
+      focus: "sidebar",
+      navStack: [],
+      sidebar: { expanded: new Set(), cursor: 0 },
+    });
+    const s1 = modeReducer(s0, { type: "OPEN_SECTION", id: "experience" });
+    expect(s1.navStack).toEqual(["experience"]);
+    expect(s1.focus).toBe("content");
+    // experience is the third item (index 2)
+    expect(s1.sidebar.cursor).toBe(2);
+  });
+
+  it("opening 'whoami' (index 0) snaps cursor to 0", () => {
+    const s0 = baseState({
+      focus: "sidebar",
+      navStack: ["experience"],
+      sidebar: { expanded: new Set(), cursor: 5 },
+    });
+    const s1 = modeReducer(s0, { type: "OPEN_SECTION", id: "whoami" });
+    expect(s1.navStack).toEqual(["whoami"]);
+    expect(s1.sidebar.cursor).toBe(0);
+    expect(s1.focus).toBe("content");
+  });
+
+  it("unknown id is a no-op", () => {
+    const s0 = baseState({ navStack: ["experience"] });
+    const s1 = modeReducer(s0, { type: "OPEN_SECTION", id: "bogus-section" });
+    expect(s1).toEqual(s0);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Focus
 // ---------------------------------------------------------------------------
 

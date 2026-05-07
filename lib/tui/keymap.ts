@@ -1,5 +1,6 @@
 import { PREFIX_MS, type Action, type Mode, type State } from "./mode";
 import { THEMES, type ThemeId } from "./themes";
+import { items as navItems } from "./nav";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -142,7 +143,12 @@ const NORMAL: Binding[] = [
   // Drill / escape
   {
     match: (e) => e.key === "Enter" && !hasModifier(e),
-    toAction: () => [],
+    toAction: (_e, s) => {
+      if (s.focus !== "sidebar") return [];
+      const item = navItems[s.sidebar.cursor];
+      if (!item) return [];
+      return { type: "OPEN_SECTION", id: item.id };
+    },
   },
   {
     match: (e) => e.key === "Escape",
