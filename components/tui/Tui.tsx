@@ -8,6 +8,7 @@ import { StatusLine } from "./StatusLine";
 import { CommandBar } from "./CommandBar";
 import { SearchOverlay } from "./SearchOverlay";
 import { HelpOverlay } from "./HelpOverlay";
+import { Boot } from "./Boot";
 import {
   modeReducer,
   getInitialState,
@@ -34,6 +35,10 @@ export function Tui() {
     timer: null,
   });
 
+  // Boot motd state: booted=false until 1200ms; fading=true from 1000ms.
+  const [booted, setBooted] = useState(false);
+  const [bootFading, setBootFading] = useState(false);
+
   // Detect prefers-reduced-motion once on mount.
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -43,6 +48,24 @@ export function Tui() {
       dispatch({ type: "SET_REDUCED_MOTION", value: e.matches });
     mq.addEventListener?.("change", onChange);
     return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
+  // Boot motd lifecycle: skip entirely when reduced motion is preferred.
+  useEffect(() => {
+    if (state.prefersReducedMotion) {
+      // setTimeout 0 moves the setState out of the synchronous effect body.
+      const t = window.setTimeout(() => setBooted(true), 0);
+      return () => window.clearTimeout(t);
+    }
+    const fadeTimer = window.setTimeout(() => setBootFading(true), 1000);
+    const doneTimer = window.setTimeout(() => setBooted(true), 1200);
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(doneTimer);
+    };
+    // Intentionally run once on mount — prefersReducedMotion is stable by then
+    // because the reduced-motion effect runs synchronously from the same initial render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Apply theme to <html data-theme>.
@@ -228,6 +251,7 @@ export function Tui() {
         {state.mode === "HELP" && <HelpOverlay />}
         <StatusLine state={state} />
       </Frame>
+      {!booted && <Boot fading={bootFading} />}
     </div>
   );
 }

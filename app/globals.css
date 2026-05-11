@@ -348,6 +348,42 @@ body {
    ASCII ART
    =========================================== */
 
+/* ===========================================
+   BOOT FADE-OUT
+   =========================================== */
+
+@keyframes boot-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.boot-fading {
+  animation: boot-fade-out 200ms ease-out forwards;
+  pointer-events: none;
+}
+
+/* ===========================================
+   DRILL-DOWN PANE FADE-IN
+   =========================================== */
+
+@keyframes pane-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.pane-fading {
+  animation: pane-fade-in 100ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-fading,
+  .pane-fading {
+    animation-duration: 0.001ms;
+  }
+}
+
+/* ===========================================
+   ASCII ART
+   =========================================== */
+
 .ascii {
   white-space: pre;
   line-height: 1.05;

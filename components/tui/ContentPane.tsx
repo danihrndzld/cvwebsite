@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { Box } from "./Box";
 import { route, findItemById } from "@/lib/tui/nav";
 import type { State } from "@/lib/tui/mode";
@@ -62,6 +65,8 @@ function titleFor(navStack: string[], topId: string): string {
   return `${base} / ${navStack[1]}`;
 }
 
+type ThumbState = { topPct: number; heightPct: number } | null;
+
 export function ContentPane({ state }: ContentPaneProps) {
   const resolution = route(state.navStack);
 
@@ -105,21 +110,85 @@ export function ContentPane({ state }: ContentPaneProps) {
       : item.label
     : title;
 
+  // Minimap: track thumb position.
+  const scrollerRef = useRef<HTMLElement | null>(null);
+  const [thumb, setThumb] = useState<ThumbState>(null);
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    const computeThumb = () => {
+      const { scrollTop, scrollHeight, clientHeight } = scroller;
+      if (scrollHeight <= clientHeight) {
+        setThumb(null);
+        return;
+      }
+      const heightPct = clientHeight / scrollHeight;
+      const topPct = scrollTop / scrollHeight;
+      setThumb({ topPct, heightPct });
+    };
+
+    computeThumb();
+    scroller.addEventListener("scroll", computeThumb, { passive: true });
+
+    const ro = new ResizeObserver(computeThumb);
+    ro.observe(scroller);
+
+    return () => {
+      scroller.removeEventListener("scroll", computeThumb);
+      ro.disconnect();
+    };
+  }, []);
+
+  // Drill-down transition: bump transKey when navStack.length changes.
+  const [transKey, setTransKey] = useState(0);
+  const prevDepth = useRef(state.navStack.length);
+
+  useEffect(() => {
+    if (state.navStack.length === prevDepth.current) return;
+    prevDepth.current = state.navStack.length;
+    if (state.prefersReducedMotion) return;
+    // setTimeout 0 defers the setState out of the synchronous effect body.
+    const t = window.setTimeout(() => setTransKey((k) => k + 1), 0);
+    return () => window.clearTimeout(t);
+  }, [state.navStack.length, state.prefersReducedMotion]);
+
   return (
     <main
+      ref={(el) => {
+        scrollerRef.current = el;
+      }}
       className="overflow-y-auto p-3"
       style={{ gridRow: "1", gridColumn: "2" }}
     >
-      {/* 1ch right gutter via CSS grid: content area + 1ch spacer */}
+      {/* 1ch right gutter via CSS grid: content area + 1ch minimap */}
       <div
         className="grid h-full"
         style={{ gridTemplateColumns: "1fr 1ch" }}
       >
         <Box title={prettyTitle} className="p-4">
-          {body}
+          <div key={transKey} className={transKey > 0 ? "pane-fading" : undefined}>
+            {body}
+          </div>
         </Box>
-        {/* 1ch right gutter — placeholder for U7 minimap */}
-        <div aria-hidden="true" />
+        {/* 1ch minimap rail */}
+        <div
+          aria-hidden="true"
+          className="relative bg-grid/30"
+          style={{ width: "1ch" }}
+        >
+          {thumb && (
+            <div
+              className="absolute left-0 right-0 bg-prompt"
+              style={{
+                top: `${thumb.topPct * 100}%`,
+                height: `${thumb.heightPct * 100}%`,
+                minHeight: "2px",
+              }}
+            />
+          )}
+        </div>
       </div>
     </main>
   );
