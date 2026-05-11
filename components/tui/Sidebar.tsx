@@ -5,9 +5,10 @@ import type { State, Action } from "@/lib/tui/mode";
 type SidebarProps = {
   state: State;
   dispatch: (a: Action) => void;
+  onMobileSelect?: () => void;
 };
 
-export function Sidebar({ state, dispatch }: SidebarProps) {
+export function Sidebar({ state, dispatch, onMobileSelect }: SidebarProps) {
   const cursor = state.sidebar.cursor;
   const focused = state.focus === "sidebar";
 
@@ -40,7 +41,10 @@ export function Sidebar({ state, dispatch }: SidebarProps) {
             <li key={item.id} className="px-0 py-0">
               <button
                 type="button"
-                onClick={() => dispatch({ type: "OPEN_SECTION", id: item.id })}
+                onClick={() => {
+                  dispatch({ type: "OPEN_SECTION", id: item.id });
+                  onMobileSelect?.();
+                }}
                 className={`w-full text-left flex items-center gap-1 px-2 py-0.5 text-sm font-mono select-none cursor-pointer hover:text-prompt focus:outline-none ${cursorClass}`}
                 aria-current={isActive ? "page" : undefined}
               >

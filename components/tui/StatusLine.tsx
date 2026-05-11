@@ -32,14 +32,14 @@ export function StatusLine({ state }: StatusLineProps) {
       style={{ gridRow: "3", gridColumn: "1 / -1" }}
     >
       <span className="text-prompt">{MODE_LABEL[state.mode]}</span>
-      <span className="text-muted">·</span>
-      <span className="text-muted">{pathFromStack(state.navStack)}</span>
-      <span className="text-muted">·</span>
+      <span className="status-detail text-muted">·</span>
+      <span className="status-detail text-muted">{pathFromStack(state.navStack)}</span>
+      <span className="status-detail text-muted">·</span>
 
       {state.flash ? (
-        <span className={flashColor}>{state.flash.text}</span>
+        <span className={`status-detail ${flashColor}`}>{state.flash.text}</span>
       ) : (
-        <span className="text-muted">j k h l : / ?</span>
+        <span className="status-detail text-muted">j k h l : / ?</span>
       )}
 
       <span className="text-muted">·</span>

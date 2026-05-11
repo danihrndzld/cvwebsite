@@ -39,6 +39,23 @@ export function Tui() {
   const [booted, setBooted] = useState(false);
   const [bootFading, setBootFading] = useState(false);
 
+  // Mobile sidebar drawer state (UI-only, not in reducer).
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const isMobileRef = useRef(false);
+
+  // Track mobile breakpoint.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 719px)");
+    isMobileRef.current = mq.matches;
+    const onChange = (e: MediaQueryListEvent) => {
+      isMobileRef.current = e.matches;
+      if (!e.matches) setSidebarOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   // Detect prefers-reduced-motion once on mount.
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -163,6 +180,24 @@ export function Tui() {
     };
 
     const onKey = (event: KeyboardEvent) => {
+      // On mobile, Tab toggles the sidebar drawer (before autocomplete logic).
+      if (
+        isMobileRef.current &&
+        state.mode === "NORMAL" &&
+        event.key === "Tab"
+      ) {
+        event.preventDefault();
+        setSidebarOpen((prev) => !prev);
+        return;
+      }
+
+      // ESC closes the mobile drawer if open.
+      if (isMobileRef.current && sidebarOpen && event.key === "Escape") {
+        event.preventDefault();
+        setSidebarOpen(false);
+        return;
+      }
+
       // Tab autocomplete in COMMAND/SEARCH owns the keystroke.
       if (
         (state.mode === "COMMAND" || state.mode === "SEARCH") &&
@@ -233,12 +268,27 @@ export function Tui() {
 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [state]);
+  }, [state, sidebarOpen]);
+
+  const closeSidebar = () => setSidebarOpen(false);
 
   return (
     <div className="crt-turn-on crt-flicker crt-scanlines crt-vignette">
-      <Frame>
-        <Sidebar state={state} dispatch={dispatch} />
+      {/* Left-edge touch handle to open drawer on mobile */}
+      <button
+        type="button"
+        aria-label="Open navigation"
+        className="tui-drawer-handle"
+        onClick={() => setSidebarOpen(true)}
+      />
+      <Frame sidebarOpen={sidebarOpen}>
+        {/* Backdrop: tapping it closes the drawer */}
+        <div
+          className="tui-drawer-backdrop"
+          role="presentation"
+          onClick={closeSidebar}
+        />
+        <Sidebar state={state} dispatch={dispatch} onMobileSelect={closeSidebar} />
         <ContentPane state={state} />
         {state.mode === "COMMAND" && (
           <CommandBar

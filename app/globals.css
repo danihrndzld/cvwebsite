@@ -390,3 +390,88 @@ body {
   letter-spacing: 0;
   font-variant-ligatures: none;
 }
+
+/* ===========================================
+   MOBILE — drawer layout (<720px)
+   =========================================== */
+
+@media (max-width: 719px) {
+  /* Collapse the two-column grid to single column */
+  .tui-frame {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Hide sidebar by default on mobile */
+  .tui-frame > aside {
+    display: none;
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  /* When sidebar drawer is open, show as fixed overlay */
+  .tui-frame[data-sidebar="open"] > aside {
+    display: flex;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 80vw;
+    max-width: 22ch;
+    z-index: 60;
+    background: var(--theme-bg);
+    border-right: 1px solid var(--theme-grid);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.6);
+    overflow-y: auto;
+    flex-direction: column;
+  }
+
+  /* Content fills full width */
+  .tui-frame > main {
+    grid-column: 1 !important;
+  }
+
+  /* Status line spans full width */
+  .tui-frame > footer {
+    grid-column: 1 !important;
+  }
+
+  /* Left-edge touch handle */
+  .tui-drawer-handle {
+    display: block;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 12px;
+    z-index: 59;
+    cursor: pointer;
+    /* Invisible touch target */
+    background: transparent;
+  }
+
+  /* Backdrop when drawer open */
+  .tui-frame[data-sidebar="open"] .tui-drawer-backdrop {
+    display: block;
+  }
+
+  .tui-drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 59;
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+@media (min-width: 720px) {
+  /* Ensure handle is invisible on desktop */
+  .tui-drawer-handle {
+    display: none;
+  }
+  .tui-drawer-backdrop {
+    display: none;
+  }
+}
+
+/* Status line middle details — hidden on mobile, visible on desktop */
+@media (max-width: 719px) {
+  .status-detail {
+    display: none;
+  }
+}
