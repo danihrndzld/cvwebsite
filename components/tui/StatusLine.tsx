@@ -29,7 +29,7 @@ export function StatusLine({ state }: StatusLineProps) {
   return (
     <footer
       className="border-t border-grid px-3 py-1 font-mono text-xs flex items-center gap-2"
-      style={{ gridRow: "2", gridColumn: "1 / -1" }}
+      style={{ gridRow: "3", gridColumn: "1 / -1" }}
     >
       <span className="text-prompt">{MODE_LABEL[state.mode]}</span>
       <span className="text-muted">·</span>

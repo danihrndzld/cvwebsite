@@ -44,3 +44,7 @@ next-env.d.ts
 .omc/
 .claude/
 .compound-engineering/
+
+# Ruflo MCP local state
+.claude-flow/
+.swarm/
