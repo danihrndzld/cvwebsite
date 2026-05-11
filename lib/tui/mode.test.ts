@@ -336,6 +336,55 @@ describe("modeReducer — SET_PREFIX / CLEAR_PREFIX", () => {
 });
 
 // ---------------------------------------------------------------------------
+// SEARCH cursor
+// ---------------------------------------------------------------------------
+
+describe("modeReducer — SEARCH_SELECT", () => {
+  it("SEARCH_SELECT(+1) increments searchCursor", () => {
+    const s0 = baseState({ mode: "SEARCH", searchCursor: 0 });
+    const s1 = modeReducer(s0, { type: "SEARCH_SELECT", delta: 1 });
+    expect(s1.searchCursor).toBe(1);
+  });
+
+  it("SEARCH_SELECT(-1) from 0 clamps at 0", () => {
+    const s0 = baseState({ mode: "SEARCH", searchCursor: 0 });
+    const s1 = modeReducer(s0, { type: "SEARCH_SELECT", delta: -1 });
+    expect(s1.searchCursor).toBe(0);
+  });
+
+  it("SEARCH_SELECT decrements within bounds", () => {
+    const s0 = baseState({ mode: "SEARCH", searchCursor: 3 });
+    const s1 = modeReducer(s0, { type: "SEARCH_SELECT", delta: -1 });
+    expect(s1.searchCursor).toBe(2);
+  });
+
+  it("OPEN_MODE('SEARCH') resets searchCursor to 0", () => {
+    const s0 = baseState({
+      mode: "NORMAL",
+      searchCursor: 5,
+      buffer: "stale",
+    });
+    const s1 = modeReducer(s0, { type: "OPEN_MODE", mode: "SEARCH" });
+    expect(s1.mode).toBe("SEARCH");
+    expect(s1.searchCursor).toBe(0);
+    expect(s1.buffer).toBe("");
+  });
+
+  it("CLOSE_MODE resets searchCursor to 0", () => {
+    const s0 = baseState({ mode: "SEARCH", searchCursor: 4 });
+    const s1 = modeReducer(s0, { type: "CLOSE_MODE" });
+    expect(s1.mode).toBe("NORMAL");
+    expect(s1.searchCursor).toBe(0);
+  });
+
+  it("OPEN_MODE('COMMAND') does not touch searchCursor", () => {
+    const s0 = baseState({ mode: "NORMAL", searchCursor: 2 });
+    const s1 = modeReducer(s0, { type: "OPEN_MODE", mode: "COMMAND" });
+    expect(s1.searchCursor).toBe(2);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Misc
 // ---------------------------------------------------------------------------
 

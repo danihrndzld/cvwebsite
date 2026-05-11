@@ -312,6 +312,16 @@ describe("resolve — SEARCH mode", () => {
     const actions = resolve(s({ mode: "SEARCH" }), makeKey("Tab"), 0);
     expect(actions).toEqual([]);
   });
+
+  it("'ArrowDown' resolves to SEARCH_SELECT(+1)", () => {
+    const actions = resolve(s({ mode: "SEARCH" }), makeKey("ArrowDown"), 0);
+    expect(actions).toEqual([{ type: "SEARCH_SELECT", delta: 1 }]);
+  });
+
+  it("'ArrowUp' resolves to SEARCH_SELECT(-1)", () => {
+    const actions = resolve(s({ mode: "SEARCH" }), makeKey("ArrowUp"), 0);
+    expect(actions).toEqual([{ type: "SEARCH_SELECT", delta: -1 }]);
+  });
 });
 
 describe("resolve — COMMAND mode", () => {

@@ -6,6 +6,8 @@ import { Sidebar } from "./Sidebar";
 import { ContentPane } from "./ContentPane";
 import { StatusLine } from "./StatusLine";
 import { CommandBar } from "./CommandBar";
+import { SearchOverlay } from "./SearchOverlay";
+import { HelpOverlay } from "./HelpOverlay";
 import {
   modeReducer,
   getInitialState,
@@ -19,6 +21,7 @@ import {
   lookup,
   parse,
 } from "@/lib/tui/commands";
+import { rank, hitActions } from "@/lib/tui/search";
 
 type TabCycle = { matches: string[]; index: number };
 
@@ -189,8 +192,14 @@ export function Tui() {
             return;
           }
           if (state.mode === "SEARCH") {
-            // U6 wires search EXEC; for now just exit so the user isn't stuck.
-            dispatch({ type: "CLOSE_MODE" });
+            const hits = rank(state.buffer);
+            if (hits.length === 0) {
+              dispatch({ type: "CLOSE_MODE" });
+              return;
+            }
+            const idx = state.searchCursor % hits.length;
+            const chosen = hits[idx];
+            for (const a of hitActions(chosen)) dispatch(a);
             return;
           }
           continue;
@@ -215,6 +224,8 @@ export function Tui() {
             cycleIndex={tabUi?.index ?? -1}
           />
         )}
+        {state.mode === "SEARCH" && <SearchOverlay state={state} />}
+        {state.mode === "HELP" && <HelpOverlay />}
         <StatusLine state={state} />
       </Frame>
     </div>

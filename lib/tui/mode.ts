@@ -41,6 +41,8 @@ export type State = {
   prefersReducedMotion: boolean;
   pendingPrefix: string;
   pendingPrefixAt: number;
+  /** Selected hit index for the SEARCH overlay. Clamped at render time. */
+  searchCursor: number;
 };
 
 export type Action =
@@ -62,7 +64,8 @@ export type Action =
   | { type: "REDRAW" }
   | { type: "SET_PREFIX"; ch: string; now: number }
   | { type: "CLEAR_PREFIX" }
-  | { type: "SET_REDUCED_MOTION"; value: boolean };
+  | { type: "SET_REDUCED_MOTION"; value: boolean }
+  | { type: "SEARCH_SELECT"; delta: number };
 
 // ---------------------------------------------------------------------------
 // Initial state
@@ -86,6 +89,7 @@ export function getInitialState(): State {
     prefersReducedMotion: false,
     pendingPrefix: "",
     pendingPrefixAt: 0,
+    searchCursor: 0,
   };
 }
 
@@ -148,6 +152,7 @@ export function modeReducer(state: State, action: Action): State {
         ...state,
         mode: action.mode,
         buffer: action.mode === "HELP" ? state.buffer : "",
+        searchCursor: action.mode === "SEARCH" ? 0 : state.searchCursor,
       };
     }
 
@@ -158,6 +163,7 @@ export function modeReducer(state: State, action: Action): State {
         buffer: "",
         pendingPrefix: "",
         pendingPrefixAt: 0,
+        searchCursor: 0,
       };
     }
 
@@ -253,6 +259,13 @@ export function modeReducer(state: State, action: Action): State {
     case "SET_REDUCED_MOTION": {
       if (state.prefersReducedMotion === action.value) return state;
       return { ...state, prefersReducedMotion: action.value };
+    }
+
+    case "SEARCH_SELECT": {
+      // Clamp at 0 (min). Renderer wraps/clamps at max based on hit count.
+      const next = Math.max(0, state.searchCursor + action.delta);
+      if (next === state.searchCursor) return state;
+      return { ...state, searchCursor: next };
     }
 
     default: {

@@ -237,10 +237,32 @@ const HELP: Binding[] = [
 // Bindings table
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// SEARCH bindings — buffer + arrow-key selection
+// ---------------------------------------------------------------------------
+
+function searchBindings(): Binding[] {
+  const base = bufferBindings();
+  const selectArrows: Binding[] = [
+    {
+      match: (e) => e.key === "ArrowDown" && !hasModifier(e),
+      toAction: () => ({ type: "SEARCH_SELECT", delta: 1 }),
+    },
+    {
+      match: (e) => e.key === "ArrowUp" && !hasModifier(e),
+      toAction: () => ({ type: "SEARCH_SELECT", delta: -1 }),
+    },
+  ];
+  // Place arrow-key handlers BEFORE the generic printable/buffer handlers
+  // so they take precedence. ArrowUp/ArrowDown aren't printable, but be
+  // explicit.
+  return [...selectArrows, ...base];
+}
+
 export const bindings: Record<Mode, Binding[]> = {
   NORMAL,
   COMMAND: bufferBindings(),
-  SEARCH: bufferBindings(),
+  SEARCH: searchBindings(),
   HELP,
 };
 
