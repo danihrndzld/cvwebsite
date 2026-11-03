@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 const SITE_URL = "https://daniel.dev";
 const SITE_TITLE = "daniel.hernandez ~ /cv";
 const SITE_DESC =
-  "Daniel Hernández — DevOps Transformation Consultant & Agile Coach. Building resilient delivery systems with code.";
+  "Daniel Hernández, Delivery & AI Transformation Lead. I help legacy engineering teams ship faster with AI and measure what it actually saves.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

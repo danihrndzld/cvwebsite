@@ -1,6 +1,6 @@
 import { profile } from "@/lib/cv-data";
 
-const TAGS = ["devops", "dora", "ci/cd", "agile", "qa", "iac"];
+const TAGS = ["delivery", "ai", "ci/cd", "dora", "cobol", "qa"];
 
 export function Whoami() {
   return (

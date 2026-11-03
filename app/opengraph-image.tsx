@@ -145,7 +145,7 @@ export default async function OG() {
                 Daniel Hernández
               </div>
               <div style={{ fontSize: 28, color: CYAN, display: "flex" }}>
-                DevOps Transformation Consultant &amp; Agile Coach
+                Delivery &amp; AI Transformation Lead
               </div>
               <div style={{ fontSize: 20, color: MUTED, display: "flex" }}>
                 Guatemala City

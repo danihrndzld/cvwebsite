@@ -27,7 +27,7 @@ export function Boot({ fading }: BootProps) {
 
         {/* Subtitle lines */}
         <div className="flex flex-col gap-1 text-xs text-fg/80 text-center">
-          <div>DevOps Transformation Consultant</div>
+          <div>Delivery &amp; AI Transformation Lead</div>
           <div className="text-muted">
             Guatemala City &middot; 2026-05-11
           </div>
