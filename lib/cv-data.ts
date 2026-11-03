@@ -20,7 +20,7 @@ export const profile = {
   phone: "+502 3023-2186",
   linkedin: "https://www.linkedin.com/in/danisnowman/",
   linkedinHandle: "danisnowman",
-  github: "https://github.com/",
+  github: "https://github.com/danihrndzld",
   tagline:
     "I help legacy engineering teams ship faster with AI and measure what it actually saves.",
 };
