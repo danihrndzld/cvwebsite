@@ -14,7 +14,7 @@ export const profile = {
   name: "Daniel Hernández",
   handle: "daniel",
   host: "hernandez.dev",
-  title: "DevOps Transformation Consultant & Agile Coach",
+  title: "Delivery & AI Transformation Lead",
   location: "Guatemala City, GT",
   email: "danielernesto@ufm.edu",
   phone: "+502 3023-2186",
@@ -22,38 +22,38 @@ export const profile = {
   linkedinHandle: "danisnowman",
   github: "https://github.com/",
   tagline:
-    "DevOps transformation, technical due diligence, and agile coaching across legacy and cloud-native stacks.",
+    "I help legacy engineering teams ship faster with AI and measure what it actually saves.",
 };
 
 export const jobs: Job[] = [
   {
     id: "scrum-inc",
     company: "Scrum Inc.",
-    meta: "Major Financial Institution — Guatemala's largest bank",
-    role: "DevOps Transformation Consultant & Agile Coach",
-    start: "Jan 2024",
+    meta: "Major Financial Institution",
+    role: "AI/DevOps Transformation Lead & Technical Transformation Consultant",
+    start: "Jan 2025",
     end: "Present",
     bullets: [
-      "Spearheading DevOps transformation across 9 internal teams (Mainframe COBOL, Mainframe Web, mobile apps, microfinance platforms, QA Systems), establishing Git workflows, peer review practices, and CI/CD pipelines where none existed.",
-      "Conducting technical audits of third-party vendor deliverables — code reviews, architecture assessments, CI/CD maturity evaluations — ensuring quality standards, contractual compliance, and preventing technical debt accumulation.",
-      "Introduced DORA framework adapted to legacy environments, building dashboards that track Lead Time for Changes, Deployment Frequency, Change Failure Rate, and MTTR — shifting leadership conversations from activity metrics to delivery performance and business value.",
-      "Drove shift-left quality practices, repositioning QA from end-of-cycle gatekeeper to strategic partner embedded in Agile ceremonies, with clear acceptance criteria and automated testing integrated into pipelines.",
-      "Architected the roadmap for a Quality/DevOps Center of Excellence (CoE), defining KPIs for operational excellence, system stability, and cross-team quality standards.",
-      "Designed Talent Academy success metrics combining learning outcomes, time-to-productivity, and defect detection rates, enabling data-driven evaluation of new hires integrating into high-performing product teams.",
-      "Translated technical concepts (CI/CD, DORA, continuous quality) into executive-ready narratives linking automation investments to ROI, risk reduction, and customer satisfaction for IT and C-level stakeholders.",
+      "Started AI-assisted delivery at Guatemala's largest bank with a 5-developer pilot on one regulatory application, then scaled to 28+ active developers (~38 seats) across five sub-divisions in ~3 months. A four-level curriculum took 21 developers with no prior AI experience to productive daily use.",
+      "Started CI/CD with one 10-person mainframe services team: two months after kickoff every change ran automated linting, unit and integration tests, and install time fell from 6 hours to 1. Then extended Git workflows, peer review and CI/CD to 9 teams that had none, put DORA metrics on leadership dashboards, and audited vendor deliverables (code, architecture, CI/CD maturity).",
+      "Delivered legacy projects faster with AI-assisted teams: a 76-program credit-card build closed in 17 working days vs a 50-day critical-path estimate (66% faster), a merger analysis went from 22 days to ~90 minutes (~123×), and a 5M-share recapitalization shipped with 0 production errors. A security audit of ~120 teller routines took 1 hour instead of 4 weeks (21 findings, 5 critical), and 2 Smalltalk apps moved to React/Python/Go, feeding a SWIFT MT940/MT942 API broker.",
+      "Built and own the AI value ledger reported to the C-level: 113 initiatives across 14 areas and 31 business cases. It reports Q2.54M (~USD 333K) in measured 2026 savings across 62 initiatives, where manual work cost 5.5× the AI-assisted work (an 82% cost reduction). Each initiative is measured against a human vs AI time baseline, and estimates stay out of the total. Closed Q3 with 97 initiatives done and retired 5 pilots that could not produce a baseline.",
+      "Set a human-approval gate in the multi-agent delivery pipeline: no AI-generated code reaches production without senior or architect sign-off.",
+      "Started AI-assisted test automation with a 9-developer proof of concept across four teams: output went from 6 to 15 test flows per sprint per developer (2.5×), and repository maintenance from 3 days to 15 minutes. On a live migration, automated mainframe tests went 7/7 green in one week and caught 2 production defects human review had missed.",
+      "Refactored the bank's regulatory KYC monthly close as a proof of value: six months of senior effort became under two weeks, a 97% cost compression (~Q824K). It secured C-level sponsorship to take AI beyond IT into the wider corporation.",
+      "Led an AI-assisted discovery of a 14.7M-line legacy estate (~20,000 batch programs) in weeks, against an estimated manual baseline of 70 analysts over 24 months.",
     ],
-    stack: ["DORA", "CI/CD", "Git", "Scrum@Scale", "Coaching", "DevOps CoE"],
+    stack: ["CI/CD", "DORA", "Git", "COBOL", "Claude Code", "Scrum@Scale"],
   },
   {
     id: "ufm",
     company: "Universidad Francisco Marroquín",
-    role: "Assistant Professor",
+    role: "Professor",
     meta: "Intro to Programming · Testing Automation · Algorithms & Complexity",
     start: "Jul 2022",
     end: "Present",
     bullets: [
-      "Designed and delivered curriculum for 3 undergraduate courses, translating complex algorithmic concepts into accessible demos that improved student comprehension and pass rates.",
-      "Implemented formative assessments to identify learning gaps early, adapting teaching approach based on student performance data.",
+      "Designed and teach 3 undergraduate courses, using short formative assessments to find learning gaps before exams.",
     ],
     stack: ["Python", "Java", "Algorithms", "QA", "Pedagogy"],
   },
@@ -90,9 +90,9 @@ export const jobs: Job[] = [
     start: "Sep 2020",
     end: "Aug 2021",
     bullets: [
-      "Led 4-developer team in building a containerized telemedicine platform with IoT medical scanner integration, securing 3+ enterprise contracts.",
-      "Closed a $150,000 deal by translating client needs into technical architecture during sales presentations.",
-      "Migrated on-premise operations to AWS and optimized performance, achieving 3.5x–6x load time improvements.",
+      "Led 4-developer team in building containerized telemedicine platform with IoT medical scanner integration, securing 3+ enterprise contracts.",
+      "Closed $150,000 deal by translating client needs into technical architecture during sales presentations.",
+      "Migrated on-premise operations to AWS and optimized performance, achieving 3.5x-6x load time improvements.",
     ],
     stack: ["AWS", "Docker", "Kubernetes", "IoT", "Telemedicine"],
   },
@@ -130,48 +130,43 @@ export const skills: { group: string; items: string[] }[] = [
     items: ["Python", "Java", "C#", "SQL", "Bash", "Rust", "Zig", "JS/TS", "LaTeX"],
   },
   {
-    group: "DevOps & CI/CD",
+    group: "AI & Agentic",
     items: [
-      "Git", "Jenkins", "Docker", "Ansible",
-      "AWS", "Azure", "GCP", "Linux",
-      "DORA Metrics", "IaC", "Pipeline Architecture",
+      "Claude Code (Agentic Orchestration)", "MCP", "Claude API", "RAG",
+      "Multi-Agent Design", "Prompt & Workflow Design", "AI Governance",
     ],
   },
   {
-    group: "Testing & QA",
+    group: "Legacy Modernization",
+    items: ["COBOL (z/OS)", "JCL", "VSAM", "DFSORT", "CICS", "Copybooks", "Zowe CLI"],
+  },
+  {
+    group: "DevOps & QA",
     items: [
-      "Postman", "Selenium", "TestNG", "REST APIs",
-      "Performance Testing", "ISTQB", "Shift-Left", "E2E Automation",
+      "Git", "Jenkins", "Docker", "Ansible", "AWS", "Azure", "GCP", "Linux", "IaC",
+      "DORA Metrics", "Postman", "Selenium", "TestNG", "ISTQB", "E2E Testing",
     ],
   },
   {
-    group: "Observability",
-    items: ["Grafana", "OpenTelemetry", "Dynatrace", "Log Analysis"],
+    group: "Data & Analytics",
+    items: ["PostgreSQL", "Qdrant (Vector DB)", "Neo4j", "Grafana", "Tableau", "Power BI"],
   },
   {
     group: "Agile & Coaching",
-    items: [
-      "Scrum", "Kanban", "Scrum@Scale", "Technical Coaching",
-      "OKR Design", "Team Diagnostics", "Transformation Roadmaps",
-    ],
-  },
-  {
-    group: "Business Intelligence",
-    items: ["Tableau", "Power BI", "Statistical Analysis"],
-  },
-  {
-    group: "Languages",
-    items: ["Spanish (Native)", "English (Advanced)"],
+    items: ["Scrum", "Kanban", "Scrum@Scale", "OKR Design", "Transformation Roadmaps"],
   },
   {
     group: "Core Competencies",
     items: [
       "Technical Due Diligence",
       "Executive Communication",
+      "ROI Modeling",
       "Cross-Functional Alignment",
-      "Data-Informed Decision Making",
-      "Continuous Improvement Facilitation",
     ],
+  },
+  {
+    group: "Languages",
+    items: ["Spanish (Native)", "English (Advanced)"],
   },
 ];
 
